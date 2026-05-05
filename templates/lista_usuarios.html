@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios Registrados</title>
+    <!-- Personalización de CSS -->
+    {% block customCSS %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/usuarios.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    {% endblock %}
+</head>
+<body>
+ <!-- Mensajes Flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+            <div class="flash-message alert-{{ category }}">
+                {{ message }}
+                <!-- Botón de cierre para el mensaje -->
+                <button class="btn-close" onclick="this.parentElement.style.display='none'">&times;</button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endwith %}
+
+
+    <div class="d-flex">
+        <!-- Sidebar (Panel de Administración) -->
+        <div class="sidebar">
+            <h2>CTR</h2>
+            <p>Construcciones</p>
+            <a href="{{ url_for('registrar_producto') }}"><i class="fas fa-plus-circle"></i> Registrar Producto</a>
+            <a href="{{ url_for('product_list') }}"><i class="fas fa-list"></i> Lista de Productos</a>
+            <a href="{{ url_for('registerCat') }}"><i class="fas fa-folder-plus"></i> Categorías</a>
+            <a href="{{ url_for('carrousel') }}"><i class="fas fa-images"></i> Carrousel</a>
+            <a href="{{ url_for('lista_pedidos') }}"><i class="fas fa-box"></i> Pedidos</a>
+            <a href="{{ url_for('lista_servicios') }}"><i class="fas fa-cogs"></i> Servicios</a> <!-- Nuevo enlace -->
+            <a href="{{ url_for('lista_usuarios') }}"><i class="fas fa-users"></i> Usuarios</a> <!-- Nuevo enlace para usuarios -->
+            <a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> Mi Perfil</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Salir</a>
+
+        </div>
+
+<body>
+    <div class="container">
+        <h1 class="titulo-usuarios">Lista de Usuarios</h1>
+        <table class="table-usuarios">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario['Nombre'] }}</td>
+                    <td>{{ usuario['correoElectronico'] }}</td>
+                    <td>
+
+                        <form method="POST" action="{{ url_for('eliminar_usuario', idUsuario=usuario['idUsuario']) }}" style="display:inline;">
+                            <button type="submit" class="btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este usuario?')">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

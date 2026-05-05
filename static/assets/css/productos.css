@@ -1,0 +1,259 @@
+/* Estilo global */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+}
+
+/* Sidebar (Panel de Administración) */
+.sidebar {
+    height: 100vh;
+    background-color: #343a40;
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    position: fixed;
+    width: 210px;
+}
+
+/* Sidebar (Panel de Administración) */
+.sidebar h2, .sidebar h2 + p {
+    font-size: 1.5rem; /* Mismo tamaño para ambos */
+    font-weight: 400; /* Grosor menos marcado */
+    margin-bottom: 1.5rem;
+    text-align: center;
+    margin: 0;
+    color: white; /* Mismo color para ambos */
+}
+
+.sidebar h2 + p {
+    margin-bottom: 29px; /* Espacio entre el bloque del título y los enlaces */
+}
+
+
+.sidebar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Espacio entre el ícono y el texto */
+    border-radius: 5px;
+    margin-bottom: 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
+.sidebar a:hover {
+    background-color:#2c4e78;
+    color: #ffffff;
+}
+
+.sidebar a i {
+    font-size: 1.1rem; /* Tamaño del ícono */
+    color: #ffffff;
+}
+
+/* Ajuste del contenido principal */
+.main-content {
+    margin-left: 270px; /* Ajuste para el ancho de la barra lateral */
+    padding: 20px;
+}
+
+
+
+
+
+
+
+
+/* Barra de búsqueda */
+#buscarProducto {
+    margin-bottom: 20px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: 1px solid #4a6fa1;
+    width: 300px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #f4f7fb;
+    color: #333333;
+    outline: none;
+}
+
+#buscarProducto::placeholder {
+    color: #6c757d;
+    font-style: italic;
+}
+
+#buscarProducto:focus {
+    border-color: #2c4e78;
+    box-shadow: 0 0 8px rgba(44, 78, 120, 0.6);
+    background-color: #ffffff;
+}
+
+/* Estilos para la tabla */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid #d1d9e6;
+}
+
+table th {
+    background-color: #2c4e78;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #f9fbfd;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #e9eff6;
+}
+
+table tbody tr:hover {
+    background-color: #d7e3f2;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Centrado para celdas de botones */
+table td.btn-container {
+    text-align: center;
+}
+
+/* Sin datos */
+table tbody tr td[colspan] {
+    text-align: center;
+    font-style: italic;
+    color: #7a8598;
+}
+
+/* Estilos para botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    margin: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-success {
+    background-color: #4caf50;
+    color: white;
+    box-shadow: 0 2px 5px rgba(76, 175, 80, 0.4);
+}
+
+.btn-success:hover {
+    background-color: #3e8e41;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.6);
+}
+
+.btn i {
+    font-size: 16px;
+}
+
+/* Contenedor principal */
+.main-content.container {
+    background-color: #f7faff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.main-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #2c4e78;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+/* Estilo general para el contenedor de mensajes de flash */
+.flash-container {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: 80%;
+    max-width: 400px;
+}
+
+/* Estilos generales para los mensajes */
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    transition: opacity 0.5s ease-out;
+    opacity: 1;
+}
+
+/* Estilo para el mensaje de éxito (verde) */
+.alert-success {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Estilo para el mensaje de advertencia (amarillo) */
+.alert-warning {
+    background-color: #ffc107;
+    color: black;
+}
+
+/* Estilo para el mensaje de error (rojo) */
+.alert-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Botón de cierre */
+.btn-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olvidar Contraseña</title>
+    <script src="{{ url_for('static', filename='assets/customJS/olvidar_contraseña.js') }}"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .password-reset-container {
+            background-color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        .password-reset-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        
+        .enviarcode {
+        
+            text-align: center;       /* Centrado del texto */
+            margin-left: 23%;
+        }
+
+        .separar {
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        
+    </style>
+</head>
+<body>
+      <!-- Mostrar los mensajes flash -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+          <div class="flash-messages">
+              {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}">
+                      {{ message }}
+                  </div>
+              {% endfor %}
+          </div>
+      {% endif %}
+  {% endwith %}
+
+  
+    <div class="password-reset-container">
+        <div class="password-reset-title">Recupera tu contraseña</div>
+        
+
+        <form id="passwordForm">
+            <div class="mb-3">
+                <label for="userEmail" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="userEmail" placeholder="Ingrese su correo" required>
+            </div>
+            
+            <div class="button-container mb-3">
+                <button class="btn btn-primary w-50 me-1 enviarcode" type="button">Enviar código</button>
+
+                
+            </div>
+            
+            <div class="separar">
+                <span>Ingresa el código de 6 dígitos</span>
+            </div>
+            
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Código" maxlength="6" pattern="\d{6}" title="El código debe contener 6 dígitos" required>
+            </div>
+            
+            <div class="button-container">
+                <a href="{{ url_for('home') }}" class="btn btn-primary w-50 me-1">Cancelar</a>
+                <button type="button" class="btn btn-primary w-50 ms-1" id="confirmButton">Confirmar</button>
+            </div>
+        </form>
+    </div>
+     <!-- SweetAlert2 -->
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

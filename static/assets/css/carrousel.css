@@ -1,0 +1,254 @@
+/* Estilo global */
+body {
+    background-color: #f0f2f5;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+}
+
+/* Sidebar (Panel de Administración) */
+.sidebar {
+    height: 100vh;
+    background-color: #343a40;
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    position: fixed;
+    width: 210px;
+}
+
+/* Sidebar (Panel de Administración) */
+.sidebar h2, .sidebar h2 + p {
+    font-size: 1.5rem; /* Mismo tamaño para ambos */
+    font-weight: 400; /* Grosor menos marcado */
+    margin-bottom: 1.5rem;
+    text-align: center;
+    margin: 0;
+    color: white; /* Mismo color para ambos */
+}
+
+.sidebar h2 + p {
+    margin-bottom: 29px; /* Espacio entre el bloque del título y los enlaces */
+}
+
+
+.sidebar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Espacio entre el ícono y el texto */
+    border-radius: 5px;
+    margin-bottom: 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+
+.sidebar a:hover {
+    background-color:#2c4e78;
+    color: #ffffff;
+}
+
+.sidebar a i {
+    font-size: 1.1rem; /* Tamaño del ícono */
+    color: #ffffff;
+}
+
+/* Ajuste del contenido principal */
+.main-content {
+    margin-left: 270px; /* Ajuste para el ancho de la barra lateral */
+    padding: 20px;
+}
+
+
+
+
+
+
+
+/* Estilos para el contenido principal */
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    background-color: #f7faff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.main-content h1 {
+    font-size: 2rem;
+    color: #2c4e78;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Estilos para el formulario de carga de imágenes */
+form {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+form input[type="file"] {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+form button {
+    padding: 10px 20px;
+    background-color: #4caf50;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #3e8e41;
+}
+
+/* Estilos para la tabla */
+.table-carrousel {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.table-carrousel th,
+.table-carrousel td {
+    padding: 12px 15px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid #d1d9e6;
+}
+
+.table-carrousel th {
+    background-color: #2c4e78;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: capitalize; /* Cambiar a minúsculas con mayúscula inicial */
+    letter-spacing: 0.5px;
+}
+
+.table-carrousel tbody tr:nth-child(odd) {
+    background-color: #f9fbfd;
+}
+
+.table-carrousel tbody tr:nth-child(even) {
+    background-color: #e9eff6;
+}
+
+.table-carrousel tbody tr:hover {
+    background-color: #d7e3f2;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* División clara entre la imagen y las acciones */
+.image-item {
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #d1d9e6;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+.image-item img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.image-item form {
+    display: inline-block;
+    text-align: center;
+}
+
+/* Estilos para el botón de eliminar */
+.delete-button {
+    padding: 8px 16px;
+    background-color: #ff5722;
+    color: white;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.delete-button:hover {
+    background-color: #e64a19;
+}
+
+.delete-button i {
+    margin-right: 5px;
+}
+
+/* Alertas */
+.alert {
+    font-size: 14px;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    color: #ffffff;
+    background-color: #4caf50;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+}
+
+/* Espaciado adicional para mejorar la estética */
+.table-carrousel th {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.table-carrousel td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.image-item + .image-item {
+    margin-top: 30px;
+}
+/* Estilos para los mensajes flash */
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+    color: #fff;
+}
+
+.flash-message.success {
+    background-color: #4caf50; /* Verde */
+}
+
+.flash-message.error {
+    background-color: #f44336; /* Rojo */
+}
+
+.flash-message.info {
+    background-color: #2196f3; /* Azul */
+}
+
+.flash-message.warning {
+    background-color: #ff9800; /* Naranja */
+}

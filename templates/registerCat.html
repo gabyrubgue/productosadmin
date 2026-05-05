@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Categorías</title>
+    <!-- Personalización de CSS -->
+    {% block customCSS %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/categoria.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    {% endblock %}
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="d-flex">
+        <!-- Sidebar (Panel de Administración) -->
+        <div class="sidebar">
+            <h2>CTR</h2>
+            <p>Construcciones</p>
+            <a href="{{ url_for('registrar_producto') }}"><i class="fas fa-plus-circle"></i> Registrar Producto</a>
+            <a href="{{ url_for('product_list') }}"><i class="fas fa-list"></i> Lista de Productos</a>
+            <a href="{{ url_for('registerCat') }}"><i class="fas fa-folder-plus"></i> Categorías</a>
+            <a href="{{ url_for('carrousel') }}"><i class="fas fa-images"></i> Carrousel</a>
+            <a href="{{ url_for('lista_pedidos') }}"><i class="fas fa-box"></i> Pedidos</a>
+            <a href="{{ url_for('lista_servicios') }}"><i class="fas fa-cogs"></i> Servicios</a> <!-- Nuevo enlace -->
+            <a href="{{ url_for('lista_usuarios') }}"><i class="fas fa-users"></i> Usuarios</a> <!-- Nuevo enlace para usuarios -->
+            <a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> Mi Perfil</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Salir</a>
+            
+        </div>
+
+       <!-- Contenido Principal -->
+<div class="content">
+    <!-- Formulario para registrar categoría -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h5>Agregar Nueva Categoría</h5>
+            <form action="{{ url_for('guardar_categoria') }}" method="POST" class="border p-4 rounded shadow-sm">
+                <div class="mb-3">
+                    <label for="nueva_categoria" class="form-label">Nombre de la Categoría</label>
+                    
+                    <input type="text" id="nueva_categoria" name="nueva_categoria" class="form-control" placeholder="Nombre de la nueva categoría" required />
+                </div>
+                <br>
+                <div class="mb-3">
+                    <label for="descripcion_categoria" class="form-label">Descripción de la Categoría</label>
+                    <textarea id="descripcion_categoria" name="descripcion_categoria" class="form-control" placeholder="Descripción de la categoría" rows="3" required></textarea>
+                </div>
+                <br>
+                <button type="submit" class="btn btn-success w-100">Guardar Categoría</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lista de categorías -->
+    <div class="mt-5">
+        <h5>Lista de Categorías</h5>
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if categorias %}
+                    {% for categoria in categorias %}
+                        <tr>
+                            <td>{{ categoria.nombreCat }}</td>
+                            <td>{{ categoria.descripcionCat }}</td>
+                            <td class="btn-container">
+                                <a href="{{ url_for('editar_categoria', idCategoria=categoria.idCategoria) }}" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i> Editar
+                                </a>
+                                <form action="{{ url_for('eliminar_categoria', idCategoria=categoria.idCategoria) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar esta categoría?');" class="d-inline">
+                                    <button type="submit" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i> Eliminar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center">No hay categorías disponibles.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

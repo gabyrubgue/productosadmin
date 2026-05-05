@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Pedido</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            
+        }
+
+        /* Estilos del menú de navegación */
+        nav {
+            background-color: #2c3e50;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: bold;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+
+      
+
+        
+        .actualizar {
+            width: 100%;
+            padding: 12px;
+            background-color: #369c06;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .eliminar{
+            width: 100%;
+            padding: 12px;
+            background-color: #e2160f;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            background-color: #1f6391;
+            transform: scale(1.02);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            form {
+                width: 95%;
+            }
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav a {
+                margin-bottom: 10px;
+            }
+        }
+
+       /* Contenedor de los pedidos */
+.pedidos-container {
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    width: 70%;
+    margin: 3% auto;
+    
+}
+
+/* Estilo para cada pedido */
+.pedido {
+    
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.pedido h2 {
+    margin-left: 10px;
+    margin-top: 1;
+    color: #007bff;
+}
+
+
+.title{
+    margin-left: 40px;
+    margin-top: 3%;
+    
+}
+
+.pedido-info{
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+/* Estilos para la tabla de productos */
+table {
+
+    margin-left: 40px;
+    width: 94%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+table th {
+    background-color: #007bff;
+    color: white;
+}
+ /* Estilos del formulario */
+ form {
+            width: 90%;
+        
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 1.1em;
+
+            color: #34495e;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        input {
+        
+            width: 100%;
+            padding: 12px;
+           
+            border-radius: 6px;
+            font-size: 1em;
+            
+        }
+
+
+        textarea {
+            width: 100%;
+            padding: 8px;
+        
+            border-radius: 6px;
+            font-size: 1em;
+           
+           
+        
+        }
+        select {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            color: #090a0a;
+            transition: color 0.3s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #2937b9;
+            box-shadow: 0 0 5px rgba(41, 128, 185, 0.5);
+            outline: none;
+         
+           
+        }
+        /* Contenedor de los mensajes */
+#flash-messages {
+    position: fixed;
+    bottom: 5%;  /* Ubicación en la parte inferior de la pantalla */
+    right: 10px;  /* Ubicación en la parte derecha de la pantalla */
+    z-index: 9999;
+    width: 300px;  /* Ancho ajustable */
+    max-width: 90%;  /* Máximo tamaño para pantallas pequeñas */
+    color: whitesmoke;
+}
+
+/* Estilo general para los mensajes */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    animation: slideIn 0.5s forwards, fadeOut 4s 3.5s forwards; /* Animaciones */
+}
+
+/* Estilos para categorías específicas */
+.flash-message.success {
+    background-color: #4CAF50;
+    color: #f8f4f4;
+}
+
+.flash-message.error {
+    background-color: #F44336;
+    color: #fff;
+}
+
+.flash-message.info {
+    background-color: #2196F3;
+    color: #fff;
+}
+
+/* Animaciones */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+        
+    </style>
+</head>
+<body>
+
+
+
+    <div id="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    
+    <!-- Menú de navegación -->
+    <nav>
+        <a href="/lista_pedidos">Ir atrás</a>
+    </nav>
+
+    <div class="pedidos-container">
+        <div class="pedido">
+            <h2>Detalle del Pedido #{{ pedido.idPedido }}</h2>
+    
+            <!-- Información del pedido -->
+            <div class="pedido-info">
+                <p><strong>Fecha del Pedido:</strong> {{ pedido.fechPedido }}</p>
+                <p><strong>Método de Pago:</strong> {{ pedido.metPago }}</p>
+                <p><strong>Estado del Pedido:</strong> {{ pedido.estadoPedido }}</p>
+                <p><strong>Nombre Completo:</strong> {{ pedido.nombreCompleto }}</p>
+                <p><strong>Teléfono:</strong> {{ pedido.telefono }}</p>
+                <p><strong>Departamento:</strong> {{ pedido.departamento }}</p>
+                <p><strong>Municipio:</strong> {{ pedido.municipio }}</p>
+                <p><strong>Dirección:</strong> {{ pedido.direccion }}</p>
+            </div>
+    
+            <!-- Tabla de productos del pedido -->
+            <h3 class="title">Productos Comprados:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{ producto.nombreProducto }}</td>
+                        <td>${{ producto.Precio }}</td>
+                        <td>{{ producto.cantidad }}</td>
+                        <td>${{ producto.Precio * producto.cantidad }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    
+            <!-- Formulario para cambiar el estado del pedido -->
+            <form action="{{ url_for('cambiar_estado_pedido', idPedido=pedido.idPedido) }}" method="POST">
+                <label for="estadoPedido">Cambiar Estado:</label>
+                
+                <select name="estadoPedido" id="estadoPedido">
+                    <option value="Pendiente" {% if pedido.estadoPedido == 'Pendiente' %}selected{% endif %}>Pendiente</option>
+                    <option value="Pagado" {% if pedido.estadoPedido == 'Pagado' %}selected{% endif %}>Pagado</option>
+                    <option value="Entregado" {% if pedido.estadoPedido == 'Entregado' %}selected{% endif %}>Entregado</option>
+                </select>
+                <button type="submit" class="actualizar">Actualizar Estado</button>
+            </form>
+    
+            <!-- Formulario para eliminar el pedido -->
+            <form action="{{ url_for('eliminar_pedido', idPedido=pedido.idPedido) }}" method="POST" style="margin-top: 20px;">
+                <button class="eliminar"   type="submit" onclick="return confirm('¿Estás seguro de que deseas eliminar este pedido?')">Eliminar Pedido</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Mensajes emergentes -->
+    <div id="flash-messages">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+    

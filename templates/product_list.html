@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lista de Productos{% endblock %}</title>
+
+    {% block customCSS %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/productos.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <script src="{{ url_for('static', filename='assets/customJS/productos.js') }}"></script>
+    
+    {% endblock %}
+</head>
+<body>
+<!-- Mensajes Flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div id="flash-messages" class="flash-container">
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+
+
+
+
+    <div class="d-flex">
+        <!-- Sidebar (Panel de Administración) -->
+        <div class="sidebar">
+            <h2>CTR</h2>
+            <p>Construcciones</p>
+            
+            <a href="{{ url_for('registrar_producto') }}"><i class="fas fa-plus-circle"></i> Registrar Producto</a>
+            <a href="{{ url_for('product_list') }}"><i class="fas fa-list"></i> Lista de Productos</a>
+            <a href="{{ url_for('registerCat') }}"><i class="fas fa-folder-plus"></i> Categorías</a>
+            <a href="{{ url_for('carrousel') }}"><i class="fas fa-images"></i> Carrousel</a>
+            <a href="{{ url_for('lista_pedidos') }}"><i class="fas fa-box"></i> Pedidos</a>
+            <a href="{{ url_for('lista_servicios') }}"><i class="fas fa-cogs"></i> Servicios</a> <!-- Nuevo enlace -->
+            <a href="{{ url_for('lista_usuarios') }}"><i class="fas fa-users"></i> Usuarios</a> <!-- Nuevo enlace para usuarios -->
+            <a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> Mi Perfil</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Salir</a>
+
+        </div>
+        
+        <!-- Contenido principal -->
+        <div class="main-content container">
+            
+
+            <h2>Lista de Productos</h2>
+            <input type="text" placeholder="Buscar producto..." id="buscarProducto">
+
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Cantidad Disponible</th>
+                        <th>País de Origen</th>
+                        <th>Estado</th>
+                        <th>Categoría</th> 
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if productos %}
+                        {% for producto in productos %}
+                            <tr>
+                                <td>{{ producto.idProducto }}</td>
+                                <td>{{ producto.Nombre }}</td>
+                                <td>{{ producto.Descripcion }}</td>
+                                <td>{{ producto.Precio }}</td>
+                                <td>{{ producto.cantidadDisponible }}</td>
+                                <td>{{ producto.paisDeOrigen }}</td>
+                                <td>{{ producto.Estado }}</td>
+                                <td>{{ producto.nombreCat }}</td>
+                                <td class="btn-container">
+                                    <a href="{{ url_for('editar_producto', id=producto.idProducto) }}" class="btn btn-success">
+                                        <i class="fas fa-edit"></i> Actualizar
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8">No hay productos disponibles.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% block customJS %}
+    <script src="{{ url_for('static', filename='assets/customJS/file.js') }}"></script>
+    {% endblock %}
+
+    <script>
+        // Esperar 5 segundos (5000 ms) antes de ocultar los mensajes flash
+        setTimeout(function() {
+            const flashMessages = document.querySelector('.flash-messages');
+            if (flashMessages) {
+                flashMessages.style.transition = "opacity 0.5s ease"; // Transición suave
+                flashMessages.style.opacity = "0"; // Reducir opacidad
+                setTimeout(() => flashMessages.remove(), 500); // Eliminar del DOM después de la transición
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

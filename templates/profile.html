@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+    {% block customCSS %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/profile.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    {% endblock %}
+</head>
+<body>
+    <!-- Mensajes Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div id="flash-messages" class="flash-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>CTR</h2>
+            <p>Construcciones</p>
+            <a href="{{ url_for('registrar_producto') }}"><i class="fas fa-plus-circle"></i> Registrar Producto</a>
+            <a href="{{ url_for('product_list') }}"><i class="fas fa-list"></i> Lista de Productos</a>
+            <a href="{{ url_for('registerCat') }}"><i class="fas fa-folder-plus"></i> Categorías</a>
+            <a href="{{ url_for('carrousel') }}"><i class="fas fa-images"></i> Carrousel</a>
+            <a href="{{ url_for('lista_pedidos') }}"><i class="fas fa-box"></i> Pedidos</a>
+            <a href="{{ url_for('lista_servicios') }}"><i class="fas fa-cogs"></i> Servicios</a>
+            <a href="{{ url_for('lista_usuarios') }}"><i class="fas fa-users"></i> Usuarios</a>
+            <a href="{{ url_for('profile') }}"><i class="fas fa-user"></i> Mi Perfil</a>
+            <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Salir</a>
+        </div>
+
+        <!-- Contenido del perfil -->
+        <div class="profile-container">
+            <h1>Perfil de Usuario</h1>
+            <div class="profile-card">
+                <h2>{{ user.nombre }}</h2>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Fecha de Registro:</strong> {{ user.fecha_registro }}</p>
+            </div>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar sesión</a>
+        </div>
+    </div>
+</body>
+</html>

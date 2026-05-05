@@ -1,0 +1,41 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Arial', sans-serif;
+}
+
+.sidebar {
+    height: 100vh;
+    background-color: #343a40;
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    position: fixed;
+    width: 250px;
+}
+
+.sidebar h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.sidebar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 10px;
+    display: block;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+.main-content {
+    margin-left: 270px; /* Ajuste para el ancho de la barra lateral */
+    padding: 20px;
+}
